@@ -1,0 +1,17 @@
+{
+  "agents": [
+    {
+      "agent_id": "aw2rework-ci-5846a3d5401de3cd",
+      "agent_type": "w2rework-ci",
+      "started_at": "2026-07-19T12:47:34.389Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-19T12:47:34.389Z",
+      "duration_ms": 0
+    }
+  ],
+  "total_spawned": 0,
+  "total_completed": 1,
+  "total_failed": 0,
+  "last_updated": "2026-07-19T12:47:34.712Z"
+}

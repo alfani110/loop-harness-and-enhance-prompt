@@ -186,6 +186,14 @@ They compose but stand alone. The enhancer is the *single-prompt* version of the
 
 **Is the evaluator really adversarial, or vibes?** Its verdict vocabulary is locked (no "confirmed" without a cited observation), its framing is falsification, and it must answer the phase's load-bearing questions before walking any checklist. In live use it has refuted its own team's "done" claims — that's the feature, not an accident.
 
+## Read more
+
+[**Loop Engineering Has a Missing Piece: The Adversary**](docs/loop-engineering-the-missing-adversary.md) — the story behind this kit and the five-step version of the discipline.
+
+## Contributing
+
+Contributions are welcome — new failure modes with fixes, ports to other agent runners, sharper role prompts, contract-rubric additions, and sanitized war stories. See [CONTRIBUTING.md](CONTRIBUTING.md). Open an issue for anything bigger than a typo.
+
 ## License
 
 MIT
