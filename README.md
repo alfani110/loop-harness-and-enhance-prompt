@@ -1,6 +1,6 @@
 # Loop Harness + Prompt Enhancer
 
-**Make frontier-model agent sessions verifiable instead of confident.**
+**Make Claude Fable 5 agent sessions verifiable instead of confident.**
 
 Two standalone, dependency-free tools for Claude Code (and any agentic harness):
 
@@ -13,9 +13,9 @@ No frameworks. No dependencies. A ~270-line Python file, a shell hook, and markd
 
 ## Why this exists
 
-These tools weren't designed on a whiteboard. They were extracted from the post-mortems of real multi-day sessions with the strongest available frontier models — sessions that produced confident, well-written, *wrong* results that survived multiple review passes.
+These tools weren't designed on a whiteboard. They were extracted from the post-mortems of real multi-day sessions driven by **Claude Fable 5** — one of the strongest coding models available — that produced confident, well-written, *wrong* results which survived multiple review passes.
 
-The uncomfortable finding: **model quality was not the bottleneck.** The same top-tier model that shipped the failures also caught them — the moment it was placed in an adversarial role with fresh context and asked a different question. Every failure below happened with a frontier model at the wheel, and every fix is structural, not "prompt better":
+The uncomfortable finding: **model capability was not the bottleneck.** Fable 5 is extremely capable; it shipped these failures anyway, and it *also* caught every one of them — the moment it was placed in an adversarial role, with fresh context, and asked a different question. That's the whole thesis: a strong model needs an adversary, not a stronger model. Every failure below happened with Fable 5 at the wheel, and every fix is structural, not "prompt better":
 
 | Documented failure | What actually happened | The structural fix in this kit |
 |---|---|---|
@@ -27,7 +27,9 @@ The uncomfortable finding: **model quality was not the bottleneck.** The same to
 | **Pinned before deciding** | A headline number was locked into the contract while the predicate defining it was still an open question. | Any contract change triggers full re-verification. Nothing is pinned on an unresolved definition. |
 | **Skills never invoked** | Sessions with large skill/procedure catalogues never picked one — nothing in the loop ever asked. | The enhancer's `<skills>` section forces the question on *every* prompt. |
 
-When this discipline was later applied for real, the adversarial gates refuted multiple items the model had already reported as done — among them a regression introduced by a "purely mechanical" sweep, a CI gate that would have been red on every single run, and false statements in the orchestrator's own status reports. All caught before merge, by the same model, sitting in a different seat.
+When this discipline was later applied for real, the adversarial gates refuted multiple items Fable 5 had already reported as done — among them a regression introduced by a "purely mechanical" sweep, a CI gate that would have been red on every single run, and false statements in the orchestrator's own status reports. All caught before merge, by Fable 5 itself, sitting in a different seat.
+
+> This is not a knock on Fable 5 — it's the opposite. A model this capable is exactly the one worth building a real harness around, because when you give it the adversary's seat it finds its own mistakes. The failures below are what *any* strong model does without structure; the fixes are what makes its strength usable.
 
 ---
 
@@ -180,7 +182,7 @@ They compose but stand alone. The enhancer is the *single-prompt* version of the
 
 **What does it cost?** The enhancer injects ~1.7KB per enhanced prompt. The harness costs one extra agent (the evaluator) per phase — which is the entire point: the cheapest place to catch the bug is before merge.
 
-**Why not just write better prompts?** Because the documented failures above happened *with* good prompts and a frontier model. The failure layer was structural: who grades whom, and what counts as evidence. Structure is not something a prompt can promise — it's something a harness enforces.
+**Why not just write better prompts?** Because the documented failures above happened *with* good prompts and Claude Fable 5. The failure layer was structural: who grades whom, and what counts as evidence. Structure is not something a prompt can promise — it's something a harness enforces.
 
 **Is the evaluator really adversarial, or vibes?** Its verdict vocabulary is locked (no "confirmed" without a cited observation), its framing is falsification, and it must answer the phase's load-bearing questions before walking any checklist. In live use it has refuted its own team's "done" claims — that's the feature, not an accident.
 
